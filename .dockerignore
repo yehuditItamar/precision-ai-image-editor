@@ -1,0 +1,15 @@
+# Only web/ and server/ go into the image. Never secrets, photos or local junk.
+*
+!web/
+!server/
+**/.env
+**/.env.*
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.hypothesis/
+**/.ruff_cache/
+server/smoke_out/
+server/tests/
