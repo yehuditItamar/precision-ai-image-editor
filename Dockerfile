@@ -13,7 +13,7 @@ RUN npm run build
 
 # ---- Step 2: the edit service (Python), serving those files ----
 FROM python:3.12-slim
-COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /bin/uv
+RUN pip install --no-cache-dir --disable-pip-version-check "uv==0.13.*"
 ENV PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_CACHE=1 \
     UV_PYTHON=/usr/local/bin/python3.12 UV_PYTHON_DOWNLOADS=never
 WORKDIR /app/server
