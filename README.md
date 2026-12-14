@@ -1,6 +1,6 @@
 # Pixi — change one part of a photo, keep everything else exactly as it was
 
-**Try it:** https://precision-ai-image-editor-production.up.railway.app
+**Try it:** https://pixi-ai-editor.up.railway.app
 
 Pixi is a photo editor in your browser. You select an area of a photo, describe the change in plain words ("make the mug mustard yellow"), and an AI edits **only that area**. Every pixel outside your selection stays byte-for-byte identical to the original, and Pixi checks this after every edit.
 
