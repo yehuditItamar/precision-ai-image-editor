@@ -1,0 +1,32 @@
+[project]
+name = "precision-editor"
+version = "0.1.0"
+description = "Edit service: AI edits only the selected pixels, everything else stays identical"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "python-multipart>=0.0.18",
+  "httpx>=0.27",
+  "jinja2>=3.1",
+  "numpy>=2.0",
+  "pillow>=11.0",
+  "scipy>=1.14",
+  "scikit-image>=0.24",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "hypothesis>=6.173.2", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/precision_editor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110

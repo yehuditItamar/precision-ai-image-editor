@@ -1,0 +1,184 @@
+/* Pixi design tokens
+   Light values sit on :root. Dark values apply with data-theme="dark" on <html>,
+   or automatically when the system prefers dark and no theme is forced.
+   Every colour pair used for text meets WCAG 2.2 AA (4.5:1, or 3:1 from 24px). */
+
+:root {
+  /* Surfaces */
+  --bg: #FBF8F3;              /* page background, side panel */
+  --surface: #FFFFFF;         /* cards, header, dialogs, inputs */
+  --surface-2: #F4EFE7;       /* quiet fills: segmented controls, tool icon tiles */
+  --border: #E6DED2;          /* hairlines between areas */
+  --border-strong: #C9BEAF;   /* input and button outlines */
+  --canvas: #ECE5D9;          /* behind the photo */
+  --canvas-dot: rgba(94, 87, 78, 0.17); /* dot pattern behind the photo */
+
+  /* Text */
+  --text: #1F1B16;
+  --text-2: #5E574E;          /* secondary text, hints */
+
+  /* Accent: teal = select, primary actions, success */
+  --accent: #0E7366;
+  --accent-hover: #0A6257;
+  --on-accent: #FFFFFF;
+  --accent-soft: #DDF2EC;
+  --accent-text: #0B5E54;
+
+  /* Coral = subtract mode, step 3 (apply) */
+  --coral: #EE8457;
+  --coral-soft: #FDE7DC;
+  --coral-text: #963C15;
+  --on-coral: #2A1206;        /* icon on a coral fill (both themes) */
+
+  /* Violet = describing the change, the other AI, version numbers */
+  --violet: #7A5FD6;
+  --violet-soft: #EEE8FC;
+  --violet-text: #4F37A8;
+
+  /* Sun = versions, tips */
+  --sun: #F2B33A;
+  --sun-soft: #FDF0D3;
+  --sun-text: #6E4A00;
+
+  /* Feedback */
+  --warn-bg: #FDF0D3;
+  --warn-border: #EDC46E;
+  --warn-text: #6E4A00;
+  --danger-bg: #FCE9E6;
+  --danger-border: #F1B2A8;
+  --danger-text: #A2291C;
+  --focus: #2B5FD9;           /* focus ring, 2px, offset 2px */
+
+  /* Selection highlight on the photo (same in both themes: it sits on the photo) */
+  --selection-dim: rgba(20, 16, 12, 0.5);        /* everything outside the selection */
+  --selection-outline-under: #FFFFFF;            /* 3px solid */
+  --selection-outline-over: #1F1B16;             /* 1.5px, dashed 6/5, on top */
+  --selection-contrast-dim: rgba(0, 0, 0, 0.78); /* high-contrast mode */
+  --selection-contrast-outline: #FFD400;         /* high-contrast mode, solid */
+  --handle-fill: #FFFFFF;
+  --handle-stroke: #963C15;
+  --size-label-bg: #963C15;
+  --size-label-text: #FFFFFF;
+  --photo-label-bg: rgba(24, 20, 16, 0.78);
+  --photo-label-text: #FFFFFF;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(60, 40, 20, 0.06), 0 8px 24px rgba(60, 40, 20, 0.07);
+  --shadow-pop: 0 2px 4px rgba(60, 40, 20, 0.08), 0 18px 48px rgba(60, 40, 20, 0.18);
+  --scrim: rgba(20, 16, 12, 0.55); /* behind dialogs */
+
+  /* Type */
+  --font-sans: "Rubik Variable", Rubik, "Segoe UI", Arial, sans-serif;
+  --text-xs: 12px;
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 15px;
+  --text-xl: 17px;
+  --text-2xl: 22px;
+  --text-3xl: 26px;
+  --text-display: 44px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --line-tight: 1.2;
+  --line-normal: 1.5;
+
+  /* Shape and space */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Layout */
+  --header-height: 60px;
+  --context-bar-height: 56px;
+  --tool-rail-width: 88px;
+  --side-panel-width: 380px;
+  --touch-target: 44px;
+
+  /* Motion (all off with prefers-reduced-motion) */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #17161A;
+  --surface: #211F25;
+  --surface-2: #2B2930;
+  --border: #3A373F;
+  --border-strong: #524E58;
+  --canvas: #111013;
+  --canvas-dot: rgba(255, 255, 255, 0.08);
+  --text: #F2EEE8;
+  --text-2: #B4AEA6;
+  --accent: #4FCAB1;
+  --accent-hover: #6BD6C0;
+  --on-accent: #042820;
+  --accent-soft: #173C35;
+  --accent-text: #80DDC9;
+  --coral: #F29A72;
+  --coral-soft: #3E251A;
+  --coral-text: #FFBC9A;
+  --violet: #A28EF2;
+  --violet-soft: #2B2545;
+  --violet-text: #C8BCFF;
+  --sun: #F2C15A;
+  --sun-soft: #3A2F14;
+  --sun-text: #F6D37E;
+  --warn-bg: #3A2F14;
+  --warn-border: #7C6222;
+  --warn-text: #F6D37E;
+  --danger-bg: #3D1D1A;
+  --danger-border: #7C3B33;
+  --danger-text: #F7AA9F;
+  --focus: #8DB2FF;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17161A;
+    --surface: #211F25;
+    --surface-2: #2B2930;
+    --border: #3A373F;
+    --border-strong: #524E58;
+    --canvas: #111013;
+    --canvas-dot: rgba(255, 255, 255, 0.08);
+    --text: #F2EEE8;
+    --text-2: #B4AEA6;
+    --accent: #4FCAB1;
+    --accent-hover: #6BD6C0;
+    --on-accent: #042820;
+    --accent-soft: #173C35;
+    --accent-text: #80DDC9;
+    --coral: #F29A72;
+    --coral-soft: #3E251A;
+    --coral-text: #FFBC9A;
+    --violet: #A28EF2;
+    --violet-soft: #2B2545;
+    --violet-text: #C8BCFF;
+    --sun: #F2C15A;
+    --sun-soft: #3A2F14;
+    --sun-text: #F6D37E;
+    --warn-bg: #3A2F14;
+    --warn-border: #7C6222;
+    --warn-text: #F6D37E;
+    --danger-bg: #3D1D1A;
+    --danger-border: #7C3B33;
+    --danger-text: #F7AA9F;
+    --focus: #8DB2FF;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-pop: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 48px rgba(0, 0, 0, 0.5);
+  }
+}

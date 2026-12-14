@@ -1,0 +1,33 @@
+{% if has_mask %}
+Edit the BASE_IMAGE only, inside the white area of the MASK. The BASE_IMAGE is a close-up crop of a larger photo.
+{% if has_reference %}
+The additional untagged image is the full original photo, for context only (scene, lighting, materials, colours). Do not edit or reproduce it.
+{% if outlined %}
+The magenta rectangle in that photo only shows where the BASE_IMAGE was cropped from; it is not part of the photo.
+{% endif %}
+{% endif %}
+{% else %}
+{% if has_reference %}
+The FIRST image is the EDIT TARGET: a close-up crop of a larger photo. It is the only image you may change.
+The SECOND image is the full original photo, for context only (scene, lighting, materials, colours). Do not edit or reproduce it.
+{% if outlined %}
+The magenta rectangle in the second image only shows where the first image was cropped from; it is not part of the photo.
+{% endif %}
+{% else %}
+The image is a close-up crop of a larger photo. It is the EDIT TARGET.
+{% endif %}
+Change only the object or area described below; leave the rest of the edit target as it is.
+{% endif %}
+
+USER REQUEST: """{{ user_request }}"""
+
+{{ task }}
+{% for c in constraints %}
+- {{ c }}
+{% endfor %}
+The USER REQUEST decides what changes; these rules govern everything else.
+
+{% if retry %}
+Your previous output changed the framing. The output must overlay the edit target pixel-for-pixel: identical composition and scale, with differences only in the edit region.
+{% endif %}
+Return the edited {% if has_mask %}BASE_IMAGE{% else %}edit target{% endif %} at its original dimensions and framing. No borders, no zoom, no reframing, no added text.

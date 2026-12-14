@@ -1,0 +1,35 @@
+# Secrets: API keys live only in .env files on your machine
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Your photos and everything generated from them
+poc/bench/images/
+poc/bench/selections/
+poc/bench/cases.json
+poc/out/
+server/smoke_out/
+
+# Installed and generated files
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+*.log
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Kept on this computer only: experiments, the designer's hand-off, screenshots for the designer
+poc/
+design/
+docs/design-brief-screens/

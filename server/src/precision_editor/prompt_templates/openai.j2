@@ -1,0 +1,29 @@
+You are editing a photograph.
+{% if has_reference %}
+Two images are provided.
+IMAGE 1 is the EDIT TARGET: a close-up crop of a larger photo. It is the only image you may change.
+IMAGE 2 is the FULL ORIGINAL PHOTO, provided for context only (scene, lighting, materials, colours). Do not edit or return Image 2.
+{% if outlined %}
+The magenta rectangle in Image 2 only shows where Image 1 was cropped from; it is not part of the photo.
+{% endif %}
+{% else %}
+The image provided is a close-up crop of a larger photo. It is the EDIT TARGET.
+{% endif %}
+{% if has_mask %}
+The transparent area of the mask marks the exact region of the edit target to change.
+{% else %}
+Change only the object or area described below; leave the rest of the edit target as it is.
+{% endif %}
+
+USER REQUEST: """{{ user_request }}"""
+
+{{ task }}
+{% for c in constraints %}
+- {{ c }}
+{% endfor %}
+The USER REQUEST decides what changes; these rules govern everything else.
+
+{% if retry %}
+Your previous output changed the framing. The output must overlay the edit target pixel-for-pixel: identical composition and scale, with differences only in the edit region.
+{% endif %}
+Output: return the edit target{% if has_reference %} (Image 1){% endif %} edited, at exactly the same framing, size, crop and camera viewpoint. No borders, no zoom, no reframing, no added text.
