@@ -1,6 +1,6 @@
 # Precision AI Image Editor: MVP Blueprint
 
-Status: **revision 2, draft for review**. No application code yet.
+Status: **revision 2**. This is the plan written before the app was built. The app now exists in [`web/`](../web/) and [`server/`](../server/); see the [main README](../README.md) to run it.
 Date: 2026-12-12
 
 | Doc | Contents | Rev 2 |
